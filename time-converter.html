@@ -3,120 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Time Converter</title>
-    <!-- Luxon library for bulletproof timezone and DST calculations -->
+    <title>Global Client Time Converter</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/luxon/3.4.4/luxon.min.js"></script>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-            color: #333;
-        }
-        .container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            max-width: 1000px;
-            width: 100%;
-        }
-        .column {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            flex: 1;
-            min-width: 250px;
-            display: flex;
-            flex-direction: column;
-            text-align: center;
-        }
-        .column h2 {
-            font-size: 1.2rem;
-            color: #2c3e50;
-            margin-top: 0;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #ecf0f1;
-            padding-bottom: 10px;
-        }
-        .time-display {
-            font-size: 1.6rem;
-            font-weight: bold;
-            color: #3498db;
-            margin: auto 0;
-            min-height: 40px;
-        }
-        .controls {
-            margin-top: auto;
-            text-align: left;
-        }
-        label {
-            font-size: 0.9rem;
-            color: #7f8c8d;
-            margin-bottom: 5px;
-            display: block;
-            margin-top: 15px;
-        }
-        select, input[type="datetime-local"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #bdc3c7;
-            border-radius: 6px;
-            font-size: 1rem;
-            box-sizing: border-box;
-        }
-        select:focus, input:focus {
-            outline: none;
-            border-color: #3498db;
-        }
-        .badge {
-            display: inline-block;
-            background: #ecf0f1;
-            color: #7f8c8d;
-            font-size: 0.8rem;
-            padding: 4px 8px;
-            border-radius: 4px;
-            margin-top: 10px;
-        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; padding: 40px 20px; display: flex; justify-content: center; }
+        .container { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1100px; width: 100%; }
+        .column { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); flex: 1; min-width: 280px; text-align: center; display: flex; flex-direction: column; }
+        .column h2 { font-size: 1.1rem; color: #2c3e50; margin-bottom: 15px; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+        .time-display { font-size: 1.8rem; font-weight: bold; color: #3498db; margin: 20px 0; white-space: pre-line; }
+        .controls { margin-top: auto; text-align: left; background: #f9f9f9; padding: 15px; border-radius: 8px; }
+        label { font-size: 0.85rem; color: #7f8c8d; font-weight: bold; }
+        select, input { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 6px; margin-top: 5px; margin-bottom: 15px; box-sizing: border-box; }
+        .badge { background: #34495e; color: white; font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Column 1: US Eastern Time -->
+        <!-- US Eastern Time -->
         <div class="column">
-            <h2>US Eastern Time</h2>
+            <h2>US Eastern (EDT/EST)</h2>
             <div class="time-display" id="et-display">--:--</div>
-            <div class="badge" id="et-badge">EST/EDT</div>
+            <div><span class="badge" id="et-badge">UTC-4/5</span></div>
         </div>
 
-        <!-- Column 2: South African Standard Time -->
+        <!-- South African Standard Time -->
         <div class="column">
-            <h2>South Africa</h2>
+            <h2>South Africa (SAST)</h2>
             <div class="time-display" id="sast-display">--:--</div>
-            <div class="badge">SAST</div>
+            <div><span class="badge">UTC+2</span></div>
         </div>
 
-        <!-- Column 3: Dynamic Input -->
+        <!-- Dynamic Target Location -->
         <div class="column" style="border: 2px solid #3498db;">
-            <h2>Target Location</h2>
+            <h2>Target Client Location</h2>
             
             <div class="controls">
-                <label for="timezone-select">Select Country/Zone:</label>
+                <label>1. Search/Filter Country:</label>
+                <input type="text" id="tz-filter" placeholder="Type country or city (e.g. Dubai)...">
+
+                <label>2. Select Location:</label>
                 <select id="timezone-select">
-                    <option value="Europe/London">UK (London)</option>
-                    <option value="Europe/Paris">Europe (Central)</option>
-                    <option value="Asia/Dubai">UAE (Dubai)</option>
-                    <option value="Asia/Kolkata">India (IST)</option>
-                    <option value="Asia/Tokyo">Japan (Tokyo)</option>
-                    <option value="Australia/Sydney">Australia (Sydney)</option>
-                    <option value="America/Los_Angeles">US Pacific Time (PT)</option>
+                    <optgroup label="Americas">
+                        <option value="America/New_York">USA - Eastern (NY/Miami)</option>
+                        <option value="America/Chicago">USA - Central (Chicago/Texas)</option>
+                        <option value="America/Denver">USA - Mountain (Denver)</option>
+                        <option value="America/Los_Angeles">USA - Pacific (LA/Seattle)</option>
+                        <option value="America/Sao_Paulo">Brazil (Sao Paulo)</option>
+                        <option value="America/Toronto">Canada (Toronto)</option>
+                    </optgroup>
+                    <optgroup label="Europe">
+                        <option value="Europe/London" selected>UK (London/Dublin)</option>
+                        <option value="Europe/Paris">Western Europe (Paris/Berlin/Rome)</option>
+                        <option value="Europe/Istanbul">Turkey (Istanbul)</option>
+                        <option value="Europe/Moscow">Russia (Moscow)</option>
+                    </optgroup>
+                    <optgroup label="Middle East & Africa">
+                        <option value="Asia/Dubai">UAE (Dubai/Abu Dhabi)</option>
+                        <option value="Asia/Jerusalem">Israel (Tel Aviv)</option>
+                        <option value="Africa/Lagos">Nigeria (Lagos)</option>
+                        <option value="Africa/Cairo">Egypt (Cairo)</option>
+                        <option value="Asia/Riyadh">Saudi Arabia (Riyadh)</option>
+                    </optgroup>
+                    <optgroup label="Asia & Oceania">
+                        <option value="Asia/Kolkata">India (IST)</option>
+                        <option value="Asia/Singapore">Singapore / HK / Perth</option>
+                        <option value="Asia/Tokyo">Japan (Tokyo)</option>
+                        <option value="Australia/Sydney">Australia (Sydney/Melbourne)</option>
+                        <option value="Pacific/Auckland">New Zealand (Auckland)</option>
+                    </optgroup>
                 </select>
 
-                <label for="custom-time">Set Date & Time:</label>
+                <label>3. Set Client's Local Time:</label>
                 <input type="datetime-local" id="custom-time">
             </div>
         </div>
@@ -124,15 +82,13 @@
 
     <script>
         const DateTime = luxon.DateTime;
-
-        // DOM Elements
         const etDisplay = document.getElementById('et-display');
         const etBadge = document.getElementById('et-badge');
         const sastDisplay = document.getElementById('sast-display');
         const timezoneSelect = document.getElementById('timezone-select');
         const customTimeInput = document.getElementById('custom-time');
+        const tzFilter = document.getElementById('tz-filter');
 
-        // Set initial value to current time in the default selected timezone (London)
         function init() {
             const now = DateTime.now().setZone(timezoneSelect.value);
             customTimeInput.value = now.toFormat("yyyy-MM-dd'T'HH:mm");
@@ -142,34 +98,31 @@
         function calculateTimes() {
             const selectedZone = timezoneSelect.value;
             const inputValue = customTimeInput.value;
-
             if (!inputValue) return;
 
-            // Create a DateTime object representing the time exactly as entered, in the selected zone
             const targetTime = DateTime.fromISO(inputValue, { zone: selectedZone });
-
-            // Convert to US Eastern Time (America/New_York automatically handles EST/EDT)
             const etTime = targetTime.setZone('America/New_York');
-            
-            // Convert to SAST
             const sastTime = targetTime.setZone('Africa/Johannesburg');
 
-            // Format and display the results
-            const displayFormat = "ccc, dd LLL\nHH:mm";
-            
-            etDisplay.innerText = etTime.toFormat(displayFormat);
-            etBadge.innerText = etTime.offsetNameShort; // Will display EST or EDT dynamically
-            
-            sastDisplay.innerText = sastTime.toFormat(displayFormat);
+            const format = "ccc, dd LLL\nHH:mm";
+            etDisplay.innerText = etTime.toFormat(format);
+            etBadge.innerText = etTime.offsetNameShort;
+            sastDisplay.innerText = sastTime.toFormat(format);
         }
 
-        // Event Listeners to update instantly when you change the dropdown or the time
+        // Filter function for the dropdown
+        tzFilter.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const options = timezoneSelect.querySelectorAll('option');
+            options.forEach(opt => {
+                const text = opt.text.toLowerCase();
+                opt.style.display = text.includes(term) ? 'block' : 'none';
+            });
+        });
+
         timezoneSelect.addEventListener('change', calculateTimes);
         customTimeInput.addEventListener('input', calculateTimes);
-
-        // Run on load
         init();
     </script>
-
 </body>
 </html>
